@@ -1,31 +1,23 @@
 class Solution {
 public:
     int countPrimes(int n) {
-        if (n <= 2)
-            return 0;
+        vector<bool> isPrime(n,true);
+        if(n <= 2) return 0;
+        isPrime[0] = false;
+        isPrime[1] = false;
 
-        vector<bool> prime(n, true);
-
-        prime[0] = false;
-        prime[1] = false;
-
-        // 2 is the only even prime
-        int count = 1;
-
-        // Only check odd numbers
-        for (int i = 3; i < n; i += 2) {
-            if (prime[i]) {
-                count++;
-
-                // Mark multiples of i
-                if (1LL * i * i < n) {
-                    for (long long j = 1LL * i * i; j < n; j += 2LL * i) {
-                        prime[j] = false;
-                    }
-                }
+        for(int i = 2 ; i*i <= n ; i++){
+            if(isPrime[i])
+            for(int j = i*i ; j<n ; j+= i){
+                isPrime[j] = false;
             }
         }
-
+        int count = 0;
+        for(int i = 2 ; i< n ; i++){
+            if(isPrime[i]){
+                count++;
+            }
+        }
         return count;
     }
 };
