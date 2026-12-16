@@ -1,18 +1,15 @@
 class Solution {
 public:
-    bool isPalindrome(int x) {
-        if(x < 0)
-            return false;
-
-        int original = x;
-        long long rev = 0;
-
-        while(x != 0) {
-            int digit = x % 10;
-            rev = rev * 10 + digit;
-            x = x / 10;
+    bool isPalindrome(int n) {
+        if(n<0) return false;
+        int orignal = n;
+        int digit=0;
+       long revNum = 0;
+        while(n!=0){
+            int digit = n %10;
+            revNum = revNum *10 + digit;
+            n = n /10;
         }
-
-        return original == rev;
+        return orignal == revNum;
     }
 };
