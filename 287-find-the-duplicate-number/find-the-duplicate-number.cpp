@@ -7,8 +7,7 @@ public:
             if(s.find(nums[i]) != s.end()){
                 return nums[i];
             }
-            s.insert(nums[i]);
-            
+            s.insert(nums[i]); 
         }
         return -1;
     }
